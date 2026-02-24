@@ -1,0 +1,198 @@
+/* Shared styles for Kajal surprise pages */
+
+/* Reset & base font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    padding-top: 3rem; /* leave space for fixed header */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Gradient animation used by multiple pages */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Site navigation bar */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 0;
+    z-index: 100;
+}
+.main-nav a {
+    margin: 0 1rem;
+    color: #FF1493;
+    font-weight: bold;
+}
+.main-nav a:hover {
+    text-decoration: underline;
+}
+.main-nav a.active {
+    text-decoration: underline;
+    color: #7873f5;
+}
+
+/* Page titles */
+.page-title {
+    text-align: center;
+    color: #FF1493;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+/* Generic button styles (can be overridden by page-specific classes) */
+.btn {
+    padding: 0.8rem 1.5rem;
+    margin: 0 0.5rem;
+    background: linear-gradient(45deg, #ff6ec4, #7873f5);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(255, 110, 196, 0.5);
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    background: linear-gradient(45deg, #7873f5, #ff6ec4);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 110, 196, 0.7);
+}
+.btn i {
+    margin-right: 0.5rem;
+}
+
+/* Floating hearts/stars used on many pages */
+.floating {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    font-size: 20px;
+    opacity: 0.8;
+}
+
+/* Music control icon (used on several pages) */
+.music-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.music-controls:hover {
+    transform: scale(1.1);
+}
+.music-controls i {
+    color: #FF1493;
+    font-size: 24px;
+}
+
+/* Gallery & memory card styles used in gallery pages */
+.gallery {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;              /* ensure it fits its parent and can scroll */
+    overflow-x: auto;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #ff6ec4 #ffcee6;
+}
+.gallery::-webkit-scrollbar {
+    height: 8px;
+}
+.gallery::-webkit-scrollbar-track {
+    background: #ffcee6;
+    border-radius: 10px;
+}
+.gallery::-webkit-scrollbar-thumb {
+    background: #ff6ec4;
+    border-radius: 10px;
+}
+.memory-card {
+    flex: 0 0 auto;
+    width: 300px;
+    height: 400px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(255,105,180,0.3);
+    transform: translateY(50px) rotate(var(--rotate,0deg));
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+    border: 8px solid white;
+    cursor: pointer;
+}
+.memory-card.visible {
+    transform: translateY(0) rotate(var(--rotate,0deg));
+    opacity: 1;
+}
+.memory-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.memory-card:hover .memory-img {
+    transform: scale(1.08);
+}
+.memory-caption {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    background: rgba(255,105,180,0.85);
+    color: white;
+    padding: 1.2rem;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+    transition: bottom 0.4s cubic-bezier(0.68,-0.55,0.27,1.55);
+}
+.memory-card:hover .memory-caption {
+    bottom: 0;
+}
+.card-tape {
+    position: absolute;
+    width: 100px;
+    height: 35px;
+    background: rgba(255,255,255,0.8);
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(var(--rotate,2deg));
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(255,20,147,0.2);
+}
